@@ -81,6 +81,9 @@ class Plant:
         print(f"{self._name}: {self._height}cm, {self._age} days old")
         self._stats.record_show()
 
+    def show_extra_analytics(self) -> None:
+        pass
+
 
 class Flower(Plant):
     def __init__(self, name: str, height: float, age: int, color: str) -> None:
@@ -155,9 +158,13 @@ class Tree(Plant):
     def get_shade_calls(self) -> int:
         return self._shade_calls
 
+    def show_extra_analytics(self) -> None:
+        print(f"{self._shade_calls} shade")
+
 
 def display_analytics(plant: Plant) -> None:
     plant.get_stats().display()
+    plant.show_extra_analytics()
 
 
 if __name__ == "__main__":
@@ -177,10 +184,8 @@ if __name__ == "__main__":
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
     display_analytics(oak)
-    print(f"{oak.get_shade_calls()} shade")
     oak.produce_shade()
     display_analytics(oak)
-    print(f"{oak.get_shade_calls()} shade")
     print("\n=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, "yellow", 42)
     sunflower.show()
