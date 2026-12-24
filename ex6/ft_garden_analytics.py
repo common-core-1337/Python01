@@ -155,9 +155,6 @@ class Tree(Plant):
         super().show()
         print(f"Trunk diameter: {self.trunk_diameter}cm")
 
-    def get_shade_calls(self) -> int:
-        return self._shade_calls
-
     def show_extra_analytics(self) -> None:
         print(f"{self._shade_calls} shade")
 
