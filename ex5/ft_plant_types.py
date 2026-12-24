@@ -3,15 +3,15 @@
 class Plant:
     GROWTH_RATE: float = 2.1
 
-    def __init__(self, name: str, height: float, Age: int) -> None:
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         if height >= 0:
             self._height = height
         else:
             print("Height update rejected")
             self._height = 0.0
-        if Age >= 0:
-            self._age = Age
+        if age >= 0:
+            self._age = age
         else:
             print("Age update rejected")
             self._age = 0
@@ -96,11 +96,10 @@ class Vegetable(Plant):
         height: float,
         age: int,
         harvest_season: str,
-        nutritional_value: int = 0,
     ) -> None:
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
-        self.nutritional_value = nutritional_value
+        self.nutritional_value: int = 0
 
     def show(self) -> None:
         super().show()
@@ -119,7 +118,7 @@ if __name__ == "__main__":
     print("=== Garden Plant Types ===")
     rose = Flower("Rose", 15.0, 10, "red")
     oak = Tree("Oak", 200.0, 365, 5.0)
-    tomato = Vegetable("Tomato", 5.0, 10, "April", 0)
+    tomato = Vegetable("Tomato", 5.0, 10, "April")
     print("=== Flower")
     rose.show()
     rose.bloom()
