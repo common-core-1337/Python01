@@ -25,7 +25,7 @@ class Plant:
             )
 
     def __init__(self, name: str, height: float, age: int) -> None:
-        self.name = name
+        self._name = name
         if height >= 0:
             self._height = height
         else:
@@ -59,14 +59,14 @@ class Plant:
         if new_height >= 0:
             self._height = new_height
             return True
-        print(f"{self.name}: Error, height can't be negative")
+        print(f"{self._name}: Error, height can't be negative")
         return False
 
     def set_age(self, new_age: int) -> bool:
         if new_age >= 0:
             self._age = new_age
             return True
-        print(f"{self.name}: Error, age can't be negative")
+        print(f"{self._name}: Error, age can't be negative")
         return False
 
     def grow(self) -> None:
@@ -78,7 +78,7 @@ class Plant:
         self._stats.record_age()
 
     def show(self) -> None:
-        print(f"{self.name}: {self._height}cm, {self._age} days old")
+        print(f"{self._name}: {self._height}cm, {self._age} days old")
         self._stats.record_show()
 
 
@@ -95,9 +95,9 @@ class Flower(Plant):
         super().show()
         print(f"Color: {self.color}")
         if self.bloomed:
-            print(f"{self.name} is blooming beautifully!")
+            print(f"{self._name} is blooming beautifully!")
         else:
-            print(f"{self.name} has not bloomed yet")
+            print(f"{self._name} has not bloomed yet")
 
 
 class Seed(Flower):
@@ -142,7 +142,7 @@ class Tree(Plant):
 
     def produce_shade(self) -> None:
         print(
-            f"Tree {self.name} now produces a "
+            f"Tree {self._name} now produces a "
             f"shade of {self.get_height()}cm long and"
             f" {self.trunk_diameter}cm wide."
         )
